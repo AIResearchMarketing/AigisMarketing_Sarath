@@ -1,0 +1,60 @@
+============================================
+QUICK COPY-PASTE FOR .env FILE
+============================================
+
+Copy everything below into backend/.env:
+
+OPENAI_API_KEY=sk-your-openai-api-key-here
+HYPERSPELL_API_KEY=your-hyperspell-api-key-here
+JWT_SECRET_KEY=your-random-secret-key-min-32-chars-change-this
+GOOGLE_APPLICATION_CREDENTIALS=./gcp-credentials.json
+
+============================================
+FOR RENDER.COM (Backend) - Add these one by one:
+============================================
+
+Variable: OPENAI_API_KEY
+Value: sk-your-openai-api-key-here
+
+Variable: HYPERSPELL_API_KEY
+Value: your-hyperspell-api-key-here
+
+Variable: GOOGLE_SERVICE_ACCOUNT_JSON
+Value: {"type":"service_account","project_id":"...","private_key":"..."}
+(PASTE YOUR ENTIRE GCP JSON ON ONE LINE - NO LINE BREAKS)
+
+Variable: JWT_SECRET_KEY
+Value: your-random-secret-key-min-32-chars-change-this
+
+============================================
+FOR VERCEL (Frontend) - Add this:
+============================================
+
+Variable: VITE_API_URL
+Value: https://your-backend.onrender.com
+(Replace with your actual Render backend URL)
+
+============================================
+OPTIONAL - Add if needed:
+============================================
+
+ANTHROPIC_API_KEY=sk-ant-your-anthropic-key-here
+DATABASE_URL=sqlite:///./videohook.db
+GOOGLE_CLOUD_PROJECT_ID=aimarketing-480803
+VEO3_LOCATION=us-central1
+
+# Notion Integration (Internal Integration Token - simpler, no OAuth needed)
+NOTION_SECRET=your-notion-secret-token-here
+
+# OR use OAuth (requires setting up OAuth app in Notion):
+# NOTION_CLIENT_ID=your-notion-oauth-client-id
+# NOTION_CLIENT_SECRET=your-notion-oauth-client-secret
+# NOTION_REDIRECT_URI=http://localhost:3001/auth/notion/callback
+
+# Google Drive OAuth (for importing documents from Google Drive)
+GOOGLE_DRIVE_CLIENT_ID=1076225983154-s584rfppe6ep9gg0b14vqhkv26p1enig.apps.googleusercontent.com
+GOOGLE_DRIVE_CLIENT_SECRET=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
+GOOGLE_DRIVE_REDIRECT_URI=http://localhost:8000/api/integrations/google_drive/callback
+FRONTEND_URL=http://localhost:3000
+BACKEND_URL=http://localhost:8000
+

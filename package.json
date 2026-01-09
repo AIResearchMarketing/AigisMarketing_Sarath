@@ -1,0 +1,14 @@
+{
+  "name": "videohook-root",
+  "version": "1.0.0",
+  "description": "VideoHook - Social Media Video Generation Platform",
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./start.ps1",
+    "start:backend": "cd backend && if (Test-Path venv\\Scripts\\Activate.ps1) { .\\venv\\Scripts\\Activate.ps1 }; python main.py",
+    "start:frontend": "cd frontend && npm run dev",
+    "dev": "powershell -ExecutionPolicy Bypass -File ./start.ps1"
+  },
+  "keywords": ["video", "generation", "ai", "social-media"],
+  "author": "",
+  "license": "MIT"
+}
