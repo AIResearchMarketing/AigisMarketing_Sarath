@@ -124,6 +124,13 @@ Frontend (Axios) → FastAPI Routes → Service Layer → External APIs
 - Context automatically injected into LLM prompts
 - Stores: user preferences, post history, performance metrics
 
+**Local Context Storage (Frontend):**
+- `contextStorage` utility for user-specific browser storage
+- localStorage for authenticated users (persistent)
+- sessionStorage for guests (session-only)
+- `useBrandPreferences` hook for brand context management
+- Auto-sync to backend API (optional, non-blocking)
+
 ### Multi-LLM Support
 
 The codebase supports multiple LLM providers that can be switched per request:
@@ -220,6 +227,15 @@ POST /api/post/video
 - `frontend/src/pages/` - Page components (Dashboard, AigisMarketing, etc.)
 - `frontend/src/components/` - Reusable UI components
 - `frontend/src/utils/api.js` - Axios client with auth interceptors
+- `frontend/src/utils/contextStorage.js` - User-specific localStorage/sessionStorage manager
+
+### Frontend Hooks
+- `frontend/src/hooks/useBrandPreferences.js` - Brand context preferences management
+- `frontend/src/hooks/useHyperspell.js` - Memory/context retrieval via Mem0
+- `frontend/src/hooks/BRAND_PREFERENCES_USAGE.md` - Comprehensive hook documentation
+
+### Example Components
+- `frontend/src/components/BrandPreferencesPanel.jsx` - Full working example of brand preferences UI
 
 ### Key Services (Backend)
 - `backend/services/openai_service.py` - GPT-4, Whisper, Vision
@@ -380,6 +396,64 @@ context = await get_post_performance_context(
 
 # Context is automatically injected into LLM prompts
 ```
+
+### Using Brand Preferences (Frontend)
+
+The `useBrandPreferences` hook manages user-specific brand context preferences:
+
+```jsx
+import { useBrandPreferences } from '../hooks/useBrandPreferences'
+
+function MyComponent() {
+  const {
+    preferences,       // Current preference values
+    loading,           // True while loading
+    saving,            // True while saving
+    hasChanges,        // True if unsaved changes exist
+    updatePreference,  // Update single field
+    savePreferences,   // Save to storage
+    addCompetitor,     // Add to competitors list
+    togglePlatform,    // Toggle preferred platform
+    exportPreferences, // Download as JSON
+    importPreferences  // Import from JSON
+  } = useBrandPreferences()
+
+  return (
+    <input
+      value={preferences.brandName}
+      onChange={(e) => updatePreference('brandName', e.target.value)}
+    />
+  )
+}
+```
+
+**Preference Structure:**
+```javascript
+{
+  brandName: '',
+  brandDescription: '',
+  brandTone: 'professional',      // professional, casual, friendly, authoritative, playful
+  brandVoice: 'informative',      // informative, persuasive, inspiring, educational, entertaining
+  targetAudience: {
+    demographics: '',
+    interests: '',
+    painPoints: '',
+    goals: ''
+  },
+  contentStyle: 'educational',    // educational, promotional, storytelling, data-driven, conversational
+  preferredPlatforms: [],         // instagram, linkedin, twitter, tiktok
+  competitors: [],
+  uploadedDocuments: [],
+  llmProvider: 'openai',          // openai, claude
+  temperature: 0.7
+}
+```
+
+**Storage Behavior:**
+- Authenticated users: localStorage (persistent)
+- Guest users: sessionStorage (cleared on browser close)
+- Storage key: `user_context_{userId}_brand_preferences`
+- Optional backend sync to `/api/user/preferences`
 
 ### Handling OAuth Callbacks
 
@@ -550,6 +624,7 @@ Most routes use `<ProtectedRoute>` wrapper that checks for JWT token. If missing
 - `POST /api/context/save` - Save user context
 - `GET /api/context/retrieve` - Retrieve context
 - `POST /api/hyperspell/memories` - Store memory (legacy endpoint)
+- `POST /api/user/preferences` - Save user preferences (brand context, settings)
 
 ## Deployment Targets
 
